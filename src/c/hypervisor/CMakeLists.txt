@@ -1,4 +1,8 @@
-add_library(ephemeral_hypervisor STATIC hypervisor.c)
+add_library(ephemeral_hypervisor STATIC
+    hypervisor.c
+    resource_monitor.c
+    resource_allocator.c
+)
 
 target_include_directories(ephemeral_hypervisor
     PUBLIC

@@ -16,5 +16,6 @@ int  hypervisor_create_vm(VirtualMachine *vm, uint64_t memory_bytes, uint32_t vc
 int  hypervisor_start_vm(VirtualMachine *vm);
 void hypervisor_stop_vm(VirtualMachine *vm);
 void hypervisor_destroy_vm(VirtualMachine *vm);
+int  hypervisor_reallocate_vm_resources(VirtualMachine *vm, const struct AllocationPolicy *policy);
 
 #endif /* EPHEMERAL_OS_HYPERVISOR_H */

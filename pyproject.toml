@@ -21,6 +21,7 @@ where = ["src/python"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "--tb=short"
+pythonpath = ["."]
 
 [tool.ruff]
 line-length = 100
