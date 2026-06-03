@@ -11,6 +11,7 @@ export interface NavItem {
 
 export const DEFAULT_NAV_ITEMS: NavItem[] = [
   { label: "Home", href: "/" },
+  { label: "OS Images", href: "/os-images" },
   { label: "Virtual Machines", href: "/vms", placeholder: true },
   { label: "Networking", href: "/networking", placeholder: true },
   { label: "Storage", href: "/storage", placeholder: true },
