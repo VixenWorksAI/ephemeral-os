@@ -1,4 +1,6 @@
 #include "hypervisor.h"
+#include "resource_monitor.h"
+#include "resource_allocator.h"
 #include <stddef.h>
 
 static int   hypervisor_initialized = 0;
@@ -48,4 +50,17 @@ void hypervisor_destroy_vm(VirtualMachine *vm) {
     vm->vm_id        = 0;
     vm->memory_bytes = 0;
     vm->vcpu_count   = 0;
+}
+
+int hypervisor_reallocate_vm_resources(VirtualMachine *vm, const struct AllocationPolicy *policy)
+{
+    if (vm == NULL || policy == NULL) {
+        return -1;
+    }
+    VmStats stats;
+    if (resource_monitor_sample_vm(vm->vm_id, &stats) != 0) {
+        return -1;
+    }
+    ResourceDemand demand = resource_allocator_compute_demand(&stats, vm, policy);
+    return resource_allocator_apply_to_vm(vm, &demand, policy);
 }
