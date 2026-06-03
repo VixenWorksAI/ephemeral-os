@@ -1,6 +1,7 @@
 add_subdirectory(kernel)
 add_subdirectory(hypervisor)
 add_subdirectory(drivers)
+add_subdirectory(image_loader)
 
 add_executable(ephemeral-os main.c)
 
@@ -11,4 +12,5 @@ target_link_libraries(ephemeral-os
         ephemeral_kernel
         ephemeral_hypervisor
         ephemeral_drivers
+        ephemeral_image_loader
 )
