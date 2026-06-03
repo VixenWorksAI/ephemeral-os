@@ -1,0 +1,5 @@
+cmake_minimum_required(VERSION {{cookiecutter.cmake_minimum_version}})
+project({{cookiecutter.project_name}} VERSION {{cookiecutter.version}} LANGUAGES C)
+set(CMAKE_C_STANDARD 11)
+set(CMAKE_C_STANDARD_REQUIRED ON)
+add_subdirectory(src/c)

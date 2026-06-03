@@ -1,0 +1,10 @@
+{
+    "project_name": "Ephemeral-OS",
+    "project_slug": "ephemeral_os",
+    "version": "0.1.0",
+    "description": "A lightweight hypervisor OS",
+    "author": "Your Name",
+    "license": "MIT",
+    "python_version": "3.11",
+    "cmake_minimum_version": "3.25"
+}
